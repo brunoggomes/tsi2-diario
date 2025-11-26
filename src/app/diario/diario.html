@@ -1,0 +1,35 @@
+
+<h1>Diário de {{poo.nomeDisciplina}}</h1>
+
+<section id="dados">
+    <p>Código: {{poo.codTurma}}</p>
+    <p>Professor: {{poo.docente}}</p>
+</section>
+
+<section id="notas">
+    <table>
+        <tr>
+            <th>Estudante</th>
+            <th>Etapa 1</th>
+            <th>Etapa 2</th>
+            <th>Média parcial</th>
+            <th>Média Final</th>
+            <th>Situação</th>
+        </tr>
+        @for(registro of poo.obterRegistrosNotas(); 
+             track registro.obterEstudante().matricula) {
+            <tr>
+                <td>{{registro.obterEstudante().nome}} 
+                    ({{registro.obterEstudante().matricula}})</td>
+                <td>
+                    <input type="number" id="etapa1" [(ngModel)]="registro.etapa1">
+                </td>
+                <td><input type="number" id="etapa2" [(ngModel)]="registro.etapa2">
+                </td>
+                <td>{{registro.calcularMediaParcial()}}</td>
+                <td>{{registro.calcularMediaFinal()}}</td>
+                <td>{{registro.obterSituacao()}}</td>
+            </tr>
+        }
+    </table>
+</section>
